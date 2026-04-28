@@ -1,16 +1,45 @@
-# React + Vite
+# ✍️ Handwriting Assignment Tool
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### *"Making your digital assignments look like they were hand-written at 3 AM."*
 
-Currently, two official plugins are available:
+The **Handwriting Assignment Tool** is a high-fidelity web application designed to bridge the gap between digital typing and physical handwriting. It allows you to format and print text directly onto pre-lined assignment sheets with pixel-perfect alignment, realistic ink simulation, and multi-page support.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **🎯 Precision Alignment:** Use exact CM measurements to align text to physical 0.9cm ruled lines.
+- **🖋️ Ink Realism:** Choose from Blue Gel, Standard Ballpoint, or Black ink with adjustable **"Ink Bleed"** (cheap paper effect).
+- **📝 Messy Handwriting Library:** Includes 12+ fonts ranging from "Perfect Cursive" to "Total Chaos."
+- **📂 Document Support:** Upload `.docx` or `.txt` files directly to parse your assignments instantly.
+- **📄 Multi-Page PDF:** Automatically paginates long text into 29-line segments and generates a high-quality PDF.
+- **🎭 Custom Font Support:** Upload your own `.ttf` or `.otf` file to use your actual handwriting!
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Clone the repo:**
+    ```bash
+    git clone [your-repo-url]
+    ```
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+3.  **Run the dev server:**
+    ```bash
+    npm run dev
+    ```
+4.  **Setup your layout:** Adjust the **Font Size**, **Vertical Offset**, and **Word Spacing** until the text sits perfectly on the guide lines.
+5.  **Print or Download:** Hit "Download PDF" for a multi-page file or "Print" to send it straight to your assignment sheet!
+
+## 🛠️ Built With
+
+- **React + Vite** - Lightning fast UI
+- **Framer Motion** - Smooth glassmorphism animations
+- **Mammoth.js** - For document parsing
+- **Html2pdf.js** - For high-fidelity PDF exports
+- **Lucide React** - For clean iconography
+
+---
+
+*Made for students who value their time (and their pen ink).*
