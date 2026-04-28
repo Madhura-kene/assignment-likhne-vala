@@ -1,45 +1,45 @@
-# ✍️ Handwriting Assignment Tool
+# Handwriting Alignment Tool
 
-### *"Making your digital assignments look like they were hand-written at 3 AM."*
+A specialized web application designed for the precise alignment of digital text onto physical ruled assignment sheets. This tool provides advanced typography controls and ink simulation to bridge the gap between digital document preparation and traditional handwritten output.
 
-The **Handwriting Assignment Tool** is a high-fidelity web application designed to bridge the gap between digital typing and physical handwriting. It allows you to format and print text directly onto pre-lined assignment sheets with pixel-perfect alignment, realistic ink simulation, and multi-page support.
+## Core Features
 
----
+- **Precision Layout Control:** Implements exact measurements (0.9cm line height, 21cm x 28.7cm page size) to ensure text aligns perfectly with standard physical assignment sheets.
+- **Ink Simulation Engine:** Advanced text rendering that simulates various ink types (Gel, Ballpoint, Black) with adjustable "Ink Bleed" properties to replicate the appearance of manual handwriting on porous paper.
+- **Handwriting Typography:** Integration of a diverse library of cursive and informal fonts, with support for custom user-uploaded handwriting fonts via .ttf and .otf formats.
+- **Document Integration:** Built-in parser for .docx and .txt files, enabling direct import of assignment content from word processing software.
+- **Automated Pagination:** Intelligent text splitting logic that automatically distributes content across multiple pages while maintaining fixed line alignments.
+- **High-Fidelity PDF Export:** Direct-to-PDF generation for multi-page documents, ensuring consistent layout across different devices and printers.
 
-## ✨ Key Features
+## Technical Implementation
 
-- **🎯 Precision Alignment:** Use exact CM measurements to align text to physical 0.9cm ruled lines.
-- **🖋️ Ink Realism:** Choose from Blue Gel, Standard Ballpoint, or Black ink with adjustable **"Ink Bleed"** (cheap paper effect).
-- **📝 Messy Handwriting Library:** Includes 12+ fonts ranging from "Perfect Cursive" to "Total Chaos."
-- **📂 Document Support:** Upload `.docx` or `.txt` files directly to parse your assignments instantly.
-- **📄 Multi-Page PDF:** Automatically paginates long text into 29-line segments and generates a high-quality PDF.
-- **🎭 Custom Font Support:** Upload your own `.ttf` or `.otf` file to use your actual handwriting!
+- **React + Vite:** Utilizes a modern, high-performance frontend framework for a responsive user interface.
+- **Framer Motion:** Implements smooth transitions and glassmorphism design elements.
+- **Mammoth.js:** Handles client-side processing of Microsoft Word (.docx) files.
+- **Html2pdf.js:** Manages the conversion of HTML/CSS layouts into standardized PDF documents.
 
-## 🚀 Getting Started
+## Installation and Setup
 
-1.  **Clone the repo:**
+1.  **Clone the Repository:**
     ```bash
-    git clone [your-repo-url]
+    git clone https://github.com/Madhura-kene/assignment-likhne-vala.git
     ```
-2.  **Install dependencies:**
+2.  **Install Dependencies:**
     ```bash
     npm install
     ```
-3.  **Run the dev server:**
+3.  **Launch Development Server:**
     ```bash
     npm run dev
     ```
-4.  **Setup your layout:** Adjust the **Font Size**, **Vertical Offset**, and **Word Spacing** until the text sits perfectly on the guide lines.
-5.  **Print or Download:** Hit "Download PDF" for a multi-page file or "Print" to send it straight to your assignment sheet!
 
-## 🛠️ Built With
+## Usage Instructions
 
-- **React + Vite** - Lightning fast UI
-- **Framer Motion** - Smooth glassmorphism animations
-- **Mammoth.js** - For document parsing
-- **Html2pdf.js** - For high-fidelity PDF exports
-- **Lucide React** - For clean iconography
+1.  **Input Text:** Enter or upload the assignment content using the sidebar controls.
+2.  **Adjust Alignment:** Use the **Vertical Offset** and **Word Spacing** sliders to align the text preview with the digital guide lines.
+3.  **Configure Aesthetics:** Select an appropriate handwriting font and adjust the **Ink Color** and **Ink Bleed** to match your physical pen.
+4.  **Export:** Select **Download PDF** to generate the final document for printing.
 
 ---
 
-*Made for students who value their time (and their pen ink).*
+Designed for high-accuracy document alignment and handwriting simulation.
