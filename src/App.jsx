@@ -217,41 +217,40 @@ function App() {
         className="controls-sidebar glass-panel"
         initial={{ opacity: 0, x: -50 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <div className="header">
-          <h1><Settings size={28} /> Setup</h1>
-          <p>Configure your multi-page assignment</p>
+          <h1><Settings size={28} /> Scribe AI</h1>
+          <p>Align your digital text to physical pages with absolute precision.</p>
         </div>
 
+        {/* Content Section */}
         <div className="control-group">
-          <label style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span><AlignLeft size={16} /> Text Content</span>
+          <label>
+            <span><FileText size={14} /> Assignment Content</span>
             <button 
               className="btn-link" 
               onClick={() => docInputRef.current?.click()}
-              style={{ fontSize: '0.75rem', background: 'none', border: 'none', color: 'var(--accent-1)', cursor: 'pointer' }}
+              style={{ fontSize: '0.7rem', color: 'var(--accent-1)', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
             >
-              <FileText size={12} /> Upload Doc
+              <Upload size={12} /> Import Doc
             </button>
           </label>
           <textarea 
             className="textarea-field" 
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Type or paste your text here..."
+            placeholder="Type or paste your assignment here..."
           />
           <input 
-            type="file" 
-            ref={docInputRef} 
-            style={{ display: 'none' }} 
-            accept=".txt,.docx" 
-            onChange={handleDocUpload}
+            type="file" ref={docInputRef} style={{ display: 'none' }} 
+            accept=".txt,.docx" onChange={handleDocUpload}
           />
         </div>
 
+        {/* Typography Section */}
         <div className="control-group">
-          <label>Font Family</label>
+          <label><span><AlignLeft size={14} /> Handwriting Font</span></label>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <select 
               className="select-field" 
@@ -267,23 +266,24 @@ function App() {
             </select>
             <button 
               className="btn btn-secondary" 
-              style={{ padding: '0 0.75rem' }}
+              style={{ padding: '0 0.75rem', borderRadius: '10px' }}
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload size={18} />
             </button>
             <input 
-              type="file" 
-              ref={fileInputRef} 
-              style={{ display: 'none' }} 
-              accept=".ttf,.otf,.woff,.woff2" 
-              onChange={handleFontUpload}
+              type="file" ref={fileInputRef} style={{ display: 'none' }} 
+              accept=".ttf,.otf,.woff,.woff2" onChange={handleFontUpload}
             />
           </div>
         </div>
 
+        {/* Adjustments Section */}
         <div className="control-group">
-          <label><ZoomIn size={16} /> Font Size ({fontSize}px)</label>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+            <label><span><ZoomIn size={14} /> Font Size</span></label>
+            <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>{fontSize}px</span>
+          </div>
           <input 
             type="range" className="slider" min="12" max="40" 
             value={fontSize} onChange={(e) => setFontSize(parseInt(e.target.value))}
@@ -291,38 +291,45 @@ function App() {
         </div>
 
         <div className="control-group">
-          <label><SlidersHorizontal size={16} /> Vertical Offset ({offsetY}px)</label>
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+            <label><span><SlidersHorizontal size={14} /> Vertical Offset</span></label>
+            <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>{offsetY}px</span>
+          </div>
           <input 
             type="range" className="slider" min="-20" max="20" 
             value={offsetY} onChange={(e) => setOffsetY(parseInt(e.target.value))}
           />
         </div>
-        
-        <div className="control-group">
-          <label>Letter Spacing ({letterSpacing}px)</label>
-          <input 
-            type="range" className="slider" min="-5" max="10" step="0.5"
-            value={letterSpacing} onChange={(e) => setLetterSpacing(parseFloat(e.target.value))}
-          />
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="control-group" style={{ border: 'none', padding: 0 }}>
+            <label style={{ marginBottom: '8px' }}>Letter Spacing</label>
+            <input 
+              type="range" className="slider" min="-5" max="10" step="0.5"
+              value={letterSpacing} onChange={(e) => setLetterSpacing(parseFloat(e.target.value))}
+            />
+          </div>
+          <div className="control-group" style={{ border: 'none', padding: 0 }}>
+            <label style={{ marginBottom: '8px' }}>Word Spacing</label>
+            <input 
+              type="range" className="slider" min="0" max="20" step="1"
+              value={wordSpacing} onChange={(e) => setWordSpacing(parseInt(e.target.value))}
+            />
+          </div>
         </div>
 
+        {/* Ink Section */}
         <div className="control-group">
-          <label>Word Spacing ({wordSpacing}px)</label>
-          <input 
-            type="range" className="slider" min="0" max="20" step="1"
-            value={wordSpacing} onChange={(e) => setWordSpacing(parseInt(e.target.value))}
-          />
-        </div>
-
-        <div className="control-group">
-          <label>Ink Color & Bleed</label>
-          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
+          <label>Ink Profile & Bleed</label>
+          <div style={{ display: 'flex', gap: '0.75rem', margin: '0.25rem 0' }}>
             {['#0020a3', '#1e3a8a', '#111111', '#333333'].map(c => (
               <div 
                 key={c} onClick={() => setInkColor(c)}
                 style={{
-                  width: '24px', height: '24px', borderRadius: '50%', backgroundColor: c, cursor: 'pointer',
-                  border: inkColor === c ? '2px solid white' : '1px solid rgba(255,255,255,0.2)'
+                  width: '28px', height: '28px', borderRadius: '8px', backgroundColor: c, cursor: 'pointer',
+                  border: inkColor === c ? '2px solid #fff' : '1px solid rgba(255,255,255,0.1)',
+                  boxShadow: inkColor === c ? `0 0 12px ${c}` : 'none',
+                  transition: 'all 0.2s'
                 }}
               />
             ))}
@@ -333,42 +340,36 @@ function App() {
           />
         </div>
 
-        <div className="control-group" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <label style={{ margin: 0 }}><Eye size={16} /> Show Guides</label>
+        <div className="control-group" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', border: 'none' }}>
+          <label style={{ margin: 0 }}><span><Eye size={14} /> Visualization Guides</span></label>
           <div 
             onClick={() => setShowGuides(!showGuides)}
             style={{ 
-              width: '40px', height: '20px', background: showGuides ? 'var(--accent-1)' : '#334155', 
-              borderRadius: '10px', position: 'relative', cursor: 'pointer' 
+              width: '36px', height: '18px', background: showGuides ? 'var(--accent-1)' : '#1e293b', 
+              borderRadius: '9px', position: 'relative', cursor: 'pointer', transition: '0.3s'
             }}
           >
             <div style={{ 
-              width: '16px', height: '16px', background: 'white', borderRadius: '50%', 
-              position: 'absolute', top: '2px', left: showGuides ? '22px' : '2px', transition: '0.2s' 
+              width: '14px', height: '14px', background: 'white', borderRadius: '50%', 
+              position: 'absolute', top: '2px', left: showGuides ? '20px' : '2px', transition: '0.3s' 
             }} />
           </div>
         </div>
 
-        <div className="action-buttons" style={{ gridTemplateColumns: '1fr 1fr' }}>
-          <button className="btn btn-secondary" onClick={handleClear}><Trash2 size={18} /> Clear</button>
+        <div className="action-buttons">
+          <button className="btn btn-secondary" onClick={handleClear}><Trash2 size={16} /> Clear</button>
           <button 
             className="btn btn-secondary" 
             onClick={handleDownloadPDF}
             disabled={isGenerating}
           >
-            <Download size={18} /> {isGenerating ? 'Generating...' : 'Download PDF'}
+            {isGenerating ? <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}><Download size={16} /></motion.div> : <Download size={16} />} 
+            PDF
           </button>
-          <button 
-            className="btn btn-primary" 
-            onClick={handlePrint}
-            style={{ gridColumn: 'span 2' }}
-          >
-            <Printer size={20} /> Print {pages.length} Pages
+          <button className="btn btn-primary" onClick={handlePrint}>
+            <Printer size={18} /> Print {pages.length} Pages
           </button>
         </div>
-        <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '1rem' }}>
-          Tip: Download as PDF for a permanent file or Print directly to your sheet.
-        </p>
       </motion.div>
 
       {/* Live Preview Container */}
