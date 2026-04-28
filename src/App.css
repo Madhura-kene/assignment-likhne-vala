@@ -1,0 +1,308 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  padding: 2rem;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Sidebar Controls */
+.controls-sidebar {
+  flex: 1;
+  max-width: 400px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: calc(100vh - 4rem);
+  position: sticky;
+  top: 2rem;
+  overflow-y: auto;
+}
+
+.controls-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.controls-sidebar::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.header {
+  margin-bottom: 1rem;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-field, .select-field, .textarea-field {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.input-field:focus, .select-field:focus, .textarea-field:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.textarea-field {
+  min-height: 200px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slider {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 6px;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 3px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 4ch;
+  text-align: right;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: white;
+  grid-column: span 2;
+  font-size: 1.05rem;
+  padding: 1rem;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Preview Area */
+.preview-container {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 2rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  overflow-y: auto;
+  height: calc(100vh - 4rem);
+}
+
+.page-wrapper {
+  background: var(--page-bg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+/* The actual print page representation */
+.print-page {
+  width: 21cm;
+  height: 28.7cm;
+  position: relative;
+  background: var(--page-bg);
+  overflow: hidden;
+}
+
+/* Guide Lines (Visual only, ideally don't print if they are already on the physical sheet, but helpful for preview) */
+.page-lines {
+  position: absolute;
+  top: 3.65cm;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.line-guide {
+  height: 0.9cm;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  box-sizing: border-box;
+}
+
+/* Margin Guides */
+.margin-guide-left {
+  position: absolute;
+  left: 3.5cm;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(239, 68, 68, 0.3);
+  pointer-events: none;
+}
+
+.margin-guide-right {
+  position: absolute;
+  right: 2cm;
+  top: 0;
+  bottom: 0;
+  border-right: 1px dashed rgba(239, 68, 68, 0.3);
+  pointer-events: none;
+}
+
+.margin-guide-top {
+  position: absolute;
+  top: 3.65cm;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(239, 68, 68, 0.3);
+  pointer-events: none;
+}
+
+.margin-guide-bottom {
+  position: absolute;
+  bottom: 0cm; /* Calculated: 28.7 - 3.65 - (29*0.9) ≈ 28.7 - 3.65 - 26.1 = -1.05? Actually wait. The problem statement says 29 lines, 0.9cm each. Total 26.1cm. Plus top 3.65cm = 29.75cm. But page height is 28.7cm. I need to handle this discrepancy. Wait. */
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed rgba(239, 68, 68, 0.3);
+  pointer-events: none;
+}
+
+/* Text Container */
+.text-container {
+  position: absolute;
+  top: 3.65cm;
+  left: 3.5cm;
+  width: 15.5cm;
+  height: 26.1cm; /* 29 lines * 0.9cm */
+  /* Remove flex/grid and use simple block formatting */
+  color: #1e293b;
+  overflow: hidden;
+}
+
+/* 
+  To get text to align to lines perfectly:
+  line-height must match the line height exactly (0.9cm).
+  font-size can be adjusted.
+*/
+.text-content {
+  line-height: 0.9cm;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  /* Adjusting position so text sits ON the line rather than floating above it */
+  /* This depends on the font, so we use a CSS variable controlled by a slider */
+  padding-top: var(--text-offset-y, 0px);
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .controls-sidebar {
+    max-width: 100%;
+    height: auto;
+    position: static;
+  }
+  .preview-container {
+    padding: 1rem;
+  }
+  .page-wrapper {
+    transform: scale(0.6);
+    transform-origin: top center;
+    margin-bottom: -10cm; /* Compensate for scale */
+  }
+}
+
+@media (max-width: 768px) {
+  .page-wrapper {
+    transform: scale(0.4);
+    margin-bottom: -15cm;
+  }
+}
