@@ -1,5 +1,5 @@
 # Handwriting Alignment Tool
-
+ 
 A specialized web application designed for the precise alignment of digital text onto physical ruled assignment sheets. This tool provides advanced typography controls and ink simulation to bridge the gap between digital document preparation and traditional handwritten output.
 
 ## Core Features
